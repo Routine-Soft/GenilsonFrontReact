@@ -58,6 +58,7 @@ export function avisarInicioEstudo(tituloCurso, aluno) {
             honeypot: '',
             $Curso: tituloCurso,
             $Nome: aluno.nome,
+            $Data: aluno.data || 'Não informada',
             $CPF: aluno.cpf,
             $Whatsapp: aluno.whatsapp,
             $Email: aluno.email || 'Não informado',

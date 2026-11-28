@@ -18,7 +18,7 @@ const Campo = ({ id, rotulo, opcional, erro, children }) => (
 export const FormularioAluno = ({ intro, tipoSenha, pedirWhatsapp = true, textoBotao, aoConcluir }) => {
     const [valores, setValores] = useState(() => {
         const guardado = lerAluno();
-        return { ...guardado, cpf: mascaraCPF(guardado.cpf), whatsapp: mascaraTelefone(guardado.whatsapp), senha: '' };
+        return { ...guardado, cpf: mascaraCPF(guardado.cpf), whatsapp: mascaraTelefone(guardado.whatsapp), senha: '', data: '' };
     });
     const [erros, setErros] = useState({});
     const [aviso, setAviso] = useState('');
@@ -37,6 +37,7 @@ export const FormularioAluno = ({ intro, tipoSenha, pedirWhatsapp = true, textoB
             cpf: !cpfValido(valores.cpf) ? 'CPF inválido. Confira os 11 números.' : '',
             whatsapp: pedirWhatsapp && soNumeros(valores.whatsapp).length < 10 ? 'Digite o WhatsApp com DDD.' : '',
             email: valores.email.trim() && !emailValido(valores.email.trim()) ? 'E-mail inválido. Se não tiver, deixe em branco.' : '',
+            data: !valores.data ? 'Preencha a data.' : '',
             senha: tipoSenha && !valores.senha ? 'Digite a senha.' : '',
         };
         setErros(novos);
@@ -72,6 +73,7 @@ export const FormularioAluno = ({ intro, tipoSenha, pedirWhatsapp = true, textoB
             whatsapp: valores.whatsapp,
             email: valores.email.trim().toLowerCase(),
             empresa: valores.empresa.trim(),
+            data: valores.data.split('-').reverse().join('/'),
         };
         salvarAluno(aluno);
         setEnviando('Abrindo...');
@@ -106,6 +108,9 @@ export const FormularioAluno = ({ intro, tipoSenha, pedirWhatsapp = true, textoB
             )}
             <Campo id="aluno-empresa" rotulo="Empresa onde trabalha" opcional>
                 <input id="aluno-empresa" type="text" autoComplete="organization" placeholder="Nome da empresa ou particular" value={valores.empresa} onChange={mudar('empresa')} />
+            </Campo>
+            <Campo id="aluno-data" rotulo="Data" erro={erros.data}>
+                <input {...ligar('data')} type="date" value={valores.data} onChange={mudar('data')} />
             </Campo>
             {tipoSenha && (
                 <Campo id="aluno-senha" rotulo={tipoSenha === 'prova' ? 'Senha da prova' : 'Senha do curso'} erro={erros.senha}>
