@@ -39,7 +39,7 @@ export function cpfValido(cpf) {
 export const emailValido = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 // ---------- dados do aluno guardados no aparelho (curso -> prova -> comprovante) ----------
-const CHAVES = { nome: 'alunoNome', cpf: 'alunoCpf', whatsapp: 'alunoWhatsapp', email: 'alunoEmail', empresa: 'alunoEmpresa' };
+const CHAVES = { nome: 'alunoNome', cpf: 'alunoCpf', whatsapp: 'alunoWhatsapp', email: 'alunoEmail', empresa: 'alunoEmpresa', data: 'alunoData' };
 
 export function lerAluno() {
     const aluno = {};

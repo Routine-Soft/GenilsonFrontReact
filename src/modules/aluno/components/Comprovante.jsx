@@ -41,6 +41,7 @@ export const Comprovante = forwardRef(({ tituloProva, aluno, respostas, acertos,
                         <Campo rotulo="Nome" valor={aluno.nome} />
                         <Campo rotulo="CPF" valor={aluno.cpf} />
                         <Campo rotulo="Empresa" valor={aluno.empresa} />
+                        <Campo rotulo="Data" valor={aluno.data} />
                         <Campo rotulo="E-mail" valor={aluno.email} />
                         <Campo rotulo="WhatsApp" valor={aluno.whatsapp} />
                     </dl>
