@@ -5,7 +5,7 @@ import { cpfValido, emailValido, lerAluno, mascaraCPF, mascaraTelefone, salvarAl
 
 const Campo = ({ id, rotulo, opcional, erro, children }) => (
     <div className={`campo ${erro ? 'campo-invalido' : ''}`}>
-        <label htmlFor={id}>
+        <label htmlFor={id} translate={rotulo === 'Data' ? 'no' : undefined}>
             {rotulo}{opcional && <span className="campo-opcional"> (opcional)</span>}
         </label>
         {children}

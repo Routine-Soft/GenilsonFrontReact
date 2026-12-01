@@ -4,7 +4,7 @@ import { formatarTelefone, NOTA_MINIMA, WHATSAPP_EMPRESA } from '../aluno.utils'
 
 const Campo = ({ rotulo, valor }) => (
     <div className="comp-campo">
-        <dt>{rotulo}</dt>
+        <dt translate={rotulo === 'Data' ? 'no' : undefined}>{rotulo}</dt>
         <dd>{valor || <span className="comp-vazio">Não informado</span>}</dd>
     </div>
 );
