@@ -30,7 +30,7 @@ export const Comprovante = forwardRef(({ tituloProva, aluno, respostas, acertos,
 
             <p className="comp-declaracao">
                 Declaramos que <strong>{aluno.nome || 'o(a) aluno(a)'}</strong>
-                {aluno.cpf && <>, CPF <strong>{aluno.cpf}</strong>,</>} realizou a prova online <strong>{tituloProva}</strong> em {data}, às {hora},
+                {aluno.cpf && <>, CPF <strong>{aluno.cpf}</strong>,</>} realizou a prova disponibilizada <strong>{tituloProva}</strong> em {data}, às {hora},
                 e foi <strong>aprovado(a)</strong> com {nota}% de acertos.
             </p>
 
