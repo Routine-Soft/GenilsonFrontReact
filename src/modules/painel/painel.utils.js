@@ -1,3 +1,4 @@
+import { LETRAS_DA_PROVA, letraEscolhida, ordenarAlternativas } from '../shared/prova.utils';
 // Funções puras do painel (datas, textos, links)
 
 export const LINK_APP = 'https://app.cestsegtrabalho.com.br';
@@ -212,7 +213,7 @@ export function resumoDoHtml(html = '', tamanho = 160) {
 
 export const QTD_PERGUNTAS = 5;
 
-// No banco: grupoMuscular = pergunta, exercicio e series = respostas erradas, repeticoes = resposta certa
+// No banco: grupoMuscular = pergunta, exercicio e series = respostas erradas, repeticoes = resposta certa, letraCerta = A, B ou C
 export function perguntasDaProva(prova) {
     return Array.from({ length: QTD_PERGUNTAS }, (_, i) => {
         const q = prova?.[`treino${i + 1}`]?.[0] || {};
@@ -221,6 +222,7 @@ export function perguntasDaProva(prova) {
             errada1: q.exercicio || '',
             errada2: q.series || '',
             certa: q.repeticoes || '',
+            letraCerta: letraEscolhida(q.letraCerta),
         };
     });
 }
@@ -238,6 +240,7 @@ export function treinosDasPerguntas(perguntas, prova) {
                 exercicio: p.errada1.trim(),
                 series: p.errada2.trim(),
                 repeticoes: p.certa.trim(),
+                letraCerta: p.letraCerta,
             },
             ...original.slice(1),
         ];
@@ -249,16 +252,16 @@ export function perguntaCompleta(p) {
     return Boolean(p.pergunta.trim() && p.errada1.trim() && p.errada2.trim() && p.certa.trim());
 }
 
-// Letra da resposta certa como o aluno vê: as alternativas seguem a ordem errada, errada, certa
-// (as vazias não aparecem). Mesma ordem de montarQuestoes, no módulo do aluno.
-export function letraCerta(p) {
-    if (!p.certa.trim()) return '';
-    return 'ABC'[[p.errada1, p.errada2].filter((texto) => texto.trim()).length];
+// Letra da resposta certa como o aluno vê ('' quando a pergunta não tem resposta certa)
+export function letraNaProva(p) {
+    const certa = { texto: p.certa.trim() };
+    const ordem = ordenarAlternativas([{ texto: p.errada1.trim() }, { texto: p.errada2.trim() }], certa, p.letraCerta);
+    return LETRAS_DA_PROVA[ordem.indexOf(certa)] || '';
 }
 
 // Uma letra por questão, numeradas como na prova do aluno (pergunta vazia não aparece)
 export function letrasDoGabarito(prova) {
-    return perguntasDaProva(prova).filter((p) => p.pergunta.trim()).map(letraCerta);
+    return perguntasDaProva(prova).filter((p) => p.pergunta.trim()).map(letraNaProva);
 }
 
 /* ---------- Gabarito automático de cada prova ---------- */
@@ -276,7 +279,7 @@ export const marcaDoGabarito = (prova) => `/prova/${prova.nameUrl}`;
 export function gabaritoDaProva(prova) {
     const perguntas = perguntasDaProva(prova).filter((p) => p.pergunta.trim());
     const minimo = Math.ceil(perguntas.length * 0.8);
-    const itens = perguntas.map((p) => `<li><strong>${escaparHtml(p.pergunta.trim())}</strong><br>Resposta certa: <strong>${letraCerta(p)}) ${escaparHtml(p.certa.trim())}</strong></li>`).join('');
+    const itens = perguntas.map((p) => `<li><strong>${escaparHtml(p.pergunta.trim())}</strong><br>Resposta certa: <strong>${letraNaProva(p)}) ${escaparHtml(p.certa.trim())}</strong></li>`).join('');
     return {
         titulo: tituloDoGabarito(prova),
         conteudogabarito:

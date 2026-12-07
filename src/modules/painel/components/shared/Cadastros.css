@@ -409,6 +409,52 @@
   background: var(--success-soft);
 }
 
+.cs .letra-certa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cs .letra-certa legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.cs .letra-certa label {
+  position: relative;
+  cursor: pointer;
+}
+
+.cs .letra-certa input {
+  position: absolute;
+  opacity: 0;
+}
+
+.cs .letra-certa span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 750;
+}
+
+.cs .letra-certa input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.cs .letra-certa input:focus-visible + span {
+  outline: 3px solid var(--primary-ring);
+  outline-offset: 2px;
+}
+
 .cs .pergunta__respostas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
