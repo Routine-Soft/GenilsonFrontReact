@@ -30,7 +30,6 @@ const Aprovado = ({ tituloProva, respostas, acertos, nota, quando, aluno }) => {
                     {pdf.mensagem && <p className="resultado-status" role="status">{pdf.mensagem}</p>}
                     <a className="botao botao-destaque" href={LINK_CERTIFICADO} target="_blank" rel="noopener noreferrer">Pagamento de certificado e reciclagem</a>
                     <a className="botao" href={LINK_ORCAMENTO} target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
-                    <a className="botao botao-texto" href={LINK_SITE}>Voltar aos cursos</a>
                 </div>
                 <p className="resultado-dica">Envie o comprovante para a sua empresa.</p>
             </div>
@@ -65,7 +64,7 @@ export const Resultado = ({ tituloProva, respostas, quando, alunoInicial }) => {
                     <p>As respostas erradas estão marcadas em vermelho. Revise e faça a prova de novo.</p>
                     <div className="resultado-botoes">
                         <button type="button" className="botao botao-principal botao-grande" onClick={() => { window.scrollTo(0, 0); window.location.reload(); }}>Refazer prova</button>
-                        <a className="botao botao-texto" href={LINK_SITE}>Voltar aos cursos</a>
+                        <a className="botao botao-texto" href={LINK_SITE}>Voltar à página inicial</a>
                     </div>
                 </div>
             </section>

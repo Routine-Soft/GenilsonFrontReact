@@ -403,7 +403,9 @@
   letter-spacing: .05em;
   text-transform: uppercase;
 }
-.aluno .comp-declaracao { margin: 0; font-size: 15px; }
+.aluno .comp-declaracao { margin: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.aluno .comp-declaracao strong { font-weight: 700; }
+.aluno .comp-nowrap { white-space: nowrap; }
 .aluno .comp-blocos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
