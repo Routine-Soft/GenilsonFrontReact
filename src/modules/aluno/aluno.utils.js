@@ -65,16 +65,7 @@ export function salvarAluno(aluno) {
 
 // ---------- prova ----------
 // No banco cada questão é treinoN[0]: grupoMuscular = pergunta, exercicio e series = erradas, repeticoes = certa.
-// A certa sempre vinha em "c)"; aqui as opções são embaralhadas a cada vez que a prova abre.
-function embaralhar(lista) {
-    const copia = [...lista];
-    for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-    }
-    return copia;
-}
-
+// As alternativas aparecem sempre na mesma ordem (sem embaralhar): a certa é a última.
 export function montarQuestoes(prova) {
     return [1, 2, 3, 4, 5]
         .map((n) => prova?.[`treino${n}`]?.[0])
@@ -82,11 +73,11 @@ export function montarQuestoes(prova) {
         .map((q, i) => ({
             numero: i + 1,
             pergunta: String(q.grupoMuscular).trim(),
-            opcoes: embaralhar([
+            opcoes: [
                 { id: 'a', texto: String(q.exercicio || '').trim(), certa: false },
                 { id: 'b', texto: String(q.series || '').trim(), certa: false },
                 { id: 'c', texto: String(q.repeticoes || '').trim(), certa: true },
-            ].filter((o) => o.texto)),
+            ].filter((o) => o.texto),
         }));
 }
 

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LuListChecks, LuPlus } from 'react-icons/lu';
 import { sincronizarGabarito, useAviso, useCadastro } from '../../painel.hooks';
-import { linkDaProva, normalizar, perguntaCompleta, perguntasDaProva, plural } from '../../painel.utils';
+import { letrasDoGabarito, linkDaProva, normalizar, perguntaCompleta, perguntasDaProva, plural } from '../../painel.utils';
 import PageHeader from '../shared/PageHeader';
 import Busca from '../shared/Busca';
 import EstadoVazio from '../shared/EstadoVazio';
@@ -115,6 +115,7 @@ const Provas = () => {
                 <ul className="conteudos cascata">
                     {filtrados.map((prova, index) => {
                         const completas = perguntasDaProva(prova).filter(perguntaCompleta).length;
+                        const gabarito = letrasDoGabarito(prova);
                         return (
                             <CartaoConteudo
                                 key={prova._id}
@@ -126,6 +127,19 @@ const Provas = () => {
                                     <span className={`badge ${completas === 5 ? 'badge--primary' : 'badge--accent'}`}>
                                         {completas === 5 ? '5 perguntas' : `${completas} de 5 perguntas completas`}
                                     </span>
+                                )}
+                                extra={gabarito.length > 0 && (
+                                    <div className="conteudo__gabarito">
+                                        <h4>Gabarito</h4>
+                                        <ol>
+                                            {gabarito.map((letra, i) => (
+                                                <li key={i}>
+                                                    <span>Questão {i + 1}</span>
+                                                    <strong>{letra ? `Resposta certa ${letra}` : 'Sem resposta certa'}</strong>
+                                                </li>
+                                            ))}
+                                        </ol>
+                                    </div>
                                 )}
                                 link={linkDaProva(prova)}
                                 linkSemFormulario={linkDaProva(prova, true)}

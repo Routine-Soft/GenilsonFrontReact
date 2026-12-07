@@ -31,7 +31,6 @@ const Aprovado = ({ tituloProva, respostas, acertos, nota, quando, aluno }) => {
                     <a className="botao botao-destaque" href={LINK_CERTIFICADO} target="_blank" rel="noopener noreferrer">Pagamento de certificado e reciclagem</a>
                     <a className="botao" href={LINK_ORCAMENTO} target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
                 </div>
-                <p className="resultado-dica">Envie o comprovante para a sua empresa.</p>
             </div>
             <p className="comprovante-rotulo">Prévia do comprovante</p>
             <div className="comprovante-moldura">

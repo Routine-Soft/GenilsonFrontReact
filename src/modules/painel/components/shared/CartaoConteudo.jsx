@@ -4,7 +4,7 @@ import BotaoCopiar from './BotaoCopiar';
 import ConfirmarExclusao from './ConfirmarExclusao';
 
 // Cartão de um curso ou de uma prova: link, compartilhar, editar e excluir
-const CartaoConteudo = ({ icone, titulo, detalhes, criadoEm, link, linkSemFormulario, rotuloWhatsApp, index, aoEditar, aoExcluir }) => (
+const CartaoConteudo = ({ icone, titulo, detalhes, extra, criadoEm, link, linkSemFormulario, rotuloWhatsApp, index, aoEditar, aoExcluir }) => (
     <li className="card conteudo" style={{ '--i': index }}>
         <div className="conteudo__topo">
             <span className="conteudo__icone" aria-hidden="true">{icone}</span>
@@ -16,6 +16,8 @@ const CartaoConteudo = ({ icone, titulo, detalhes, criadoEm, link, linkSemFormul
                 <LuPencil aria-hidden="true" />
             </button>
         </div>
+
+        {extra}
 
         <a className="conteudo__link" href={link} target="_blank" rel="noopener noreferrer">
             <LuLink aria-hidden="true" />

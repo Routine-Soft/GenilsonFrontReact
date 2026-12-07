@@ -249,6 +249,18 @@ export function perguntaCompleta(p) {
     return Boolean(p.pergunta.trim() && p.errada1.trim() && p.errada2.trim() && p.certa.trim());
 }
 
+// Letra da resposta certa como o aluno vê: as alternativas seguem a ordem errada, errada, certa
+// (as vazias não aparecem). Mesma ordem de montarQuestoes, no módulo do aluno.
+export function letraCerta(p) {
+    if (!p.certa.trim()) return '';
+    return 'ABC'[[p.errada1, p.errada2].filter((texto) => texto.trim()).length];
+}
+
+// Uma letra por questão, numeradas como na prova do aluno (pergunta vazia não aparece)
+export function letrasDoGabarito(prova) {
+    return perguntasDaProva(prova).filter((p) => p.pergunta.trim()).map(letraCerta);
+}
+
 /* ---------- Gabarito automático de cada prova ---------- */
 
 const escaparHtml = (texto = '') => String(texto)
@@ -260,11 +272,11 @@ export const tituloDoGabarito = (prova) => `Gabarito ${String(prova.nameProva ||
 export const marcaDoGabarito = (prova) => `/prova/${prova.nameUrl}`;
 
 // Conteúdo do gabarito no mesmo formato do editor (texto formatado).
-// Na tela do aluno as opções são embaralhadas, por isso o gabarito mostra o texto da resposta certa, sem letra.
+// Cada questão mostra a letra e o texto da resposta certa.
 export function gabaritoDaProva(prova) {
     const perguntas = perguntasDaProva(prova).filter((p) => p.pergunta.trim());
     const minimo = Math.ceil(perguntas.length * 0.8);
-    const itens = perguntas.map((p) => `<li><strong>${escaparHtml(p.pergunta.trim())}</strong><br>Resposta certa: <strong>${escaparHtml(p.certa.trim())}</strong></li>`).join('');
+    const itens = perguntas.map((p) => `<li><strong>${escaparHtml(p.pergunta.trim())}</strong><br>Resposta certa: <strong>${letraCerta(p)}) ${escaparHtml(p.certa.trim())}</strong></li>`).join('');
     return {
         titulo: tituloDoGabarito(prova),
         conteudogabarito:

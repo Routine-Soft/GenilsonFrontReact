@@ -87,6 +87,37 @@
   height: 13px;
 }
 
+.cs .conteudo__gabarito {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--primary-ring);
+  border-radius: var(--radius-lg);
+}
+
+.cs .conteudo__gabarito h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.cs .conteudo__gabarito ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs .conteudo__gabarito li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .cs .conteudo__link {
   display: flex;
   gap: 8px;
